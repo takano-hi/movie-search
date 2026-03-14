@@ -1,0 +1,20 @@
+name: Scrape Showtimes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *" # 毎日 10:00 JST
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Build scraper image
+        run: docker build -t movie-search-scraper ./scraper
+
+      - name: Run scraper
+        run: docker run --rm movie-search-scraper

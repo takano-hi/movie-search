@@ -1,0 +1,16 @@
+{
+  "name": "movie-search-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "scrape": "tsx src/retrieve_showtimes.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0"
+  }
+}

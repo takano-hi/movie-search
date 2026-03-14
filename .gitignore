@@ -28,6 +28,7 @@
 
 # Ignore node_modules
 /node_modules
+**/node_modules
 
 # Ignore yarn files
 /yarn-error.log
