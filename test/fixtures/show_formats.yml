@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  theater: one
+  movie: one
+  format_name: MyString
+
+two:
+  theater: two
+  movie: two
+  format_name: MyString
