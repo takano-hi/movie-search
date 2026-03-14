@@ -5,6 +5,7 @@ class Showtime < ApplicationRecord
 
   validates :start_time, presence: true
   validates :end_time, presence: true
+  validates :url, presence: true, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]) }
   validate :end_time_after_start_time
 
   private

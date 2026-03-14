@@ -7,7 +7,6 @@ async function main(): Promise<void> {
 
   try {
     const movies = await fetchTohoNowPlaying(page);
-    // console.log(`取得件数: ${movies.length} 件`);
 
     for (const movie of movies) {
       console.log(`\n[${movie.title}]`);
