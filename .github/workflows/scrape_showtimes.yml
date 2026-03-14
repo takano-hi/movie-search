@@ -2,8 +2,6 @@ name: Scrape Showtimes
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 1 * * *" # 毎日 10:00 JST
 
 jobs:
   scrape:
