@@ -1,0 +1,52 @@
+ja:
+  errors:
+    messages:
+      blank: "を入力してください"
+      present: "は入力しないでください"
+      empty: "を入力してください"
+      invalid: "は不正な値です"
+      taken: "はすでに存在します"
+      not_a_number: "は数値で入力してください"
+      not_an_integer: "は整数で入力してください"
+      greater_than: "は%{count}より大きい値にしてください"
+      greater_than_or_equal_to: "は%{count}以上の値にしてください"
+      less_than: "は%{count}より小さい値にしてください"
+      less_than_or_equal_to: "は%{count}以下の値にしてください"
+      too_short: "は%{count}文字以上で入力してください"
+      too_long: "は%{count}文字以内で入力してください"
+      wrong_length: "は%{count}文字で入力してください"
+      inclusion: "は一覧にありません"
+      exclusion: "は使用できません"
+      confirmation: "と%{attribute}の入力が一致しません"
+      accepted: "を承認してください"
+      required: "を入力してください"
+
+  activerecord:
+    models:
+      theater: 映画館
+      movie: 映画作品
+      show_format: 上映フォーマット
+      showtime: 上映回
+    attributes:
+      theater:
+        prefecture: 都道府県
+        name: 名前
+      movie:
+        name: 名前
+        description: 説明
+      show_format:
+        theater: 映画館
+        movie: 映画作品
+        format_name: フォーマット名
+      showtime:
+        theater: 映画館
+        movie: 映画作品
+        show_format: 上映フォーマット
+        start_time: 開始時刻
+        end_time: 終了時刻
+    errors:
+      models:
+        showtime:
+          attributes:
+            end_time:
+              greater_than: "は%{count}より後の時刻にしてください"
