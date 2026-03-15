@@ -2,6 +2,110 @@ import { Page } from "playwright";
 
 const LIST_PAGE_URL = "https://hlo.tohotheater.jp/net/movie/TNPI3090J01.do";
 
+const THEATER_PREFECTURE_MAP: Record<string, string> = {
+  // 北海道
+  "TOHOシネマズ すすきの": "北海道",
+  // 青森県
+  "TOHOシネマズ おいらせ下田": "青森県",
+  // 秋田県
+  "TOHOシネマズ 秋田": "秋田県",
+  // 宮城県
+  "TOHOシネマズ 仙台": "宮城県",
+  // 茨城県
+  "TOHOシネマズ ひたちなか": "茨城県",
+  "TOHOシネマズ 水戸内原": "茨城県",
+  // 栃木県
+  "TOHOシネマズ 宇都宮": "栃木県",
+  // 埼玉県
+  "TOHOシネマズ ララポート富士見": "埼玉県",
+  // 千葉県
+  "TOHOシネマズ ララポート船橋": "千葉県",
+  "TOHOシネマズ 市川コルトンプラザ": "千葉県",
+  "TOHOシネマズ 柏": "千葉県",
+  "TOHOシネマズ 八千代緑が丘": "千葉県",
+  "TOHOシネマズ 流山おおたかの森": "千葉県",
+  "TOHOシネマズ 市原": "千葉県",
+  // 東京都
+  "TOHOシネマズ 日比谷": "東京都",
+  "TOHOシネマズ シャンテ": "東京都",
+  "TOHOシネマズ 新宿": "東京都",
+  "TOHOシネマズ 池袋": "東京都",
+  "TOHOシネマズ 日本橋": "東京都",
+  "TOHOシネマズ 上野": "東京都",
+  "TOHOシネマズ 六本木ヒルズ": "東京都",
+  "TOHOシネマズ 渋谷": "東京都",
+  "TOHOシネマズ 大井町": "東京都",
+  "TOHOシネマズ 西新井": "東京都",
+  "TOHOシネマズ 南大沢": "東京都",
+  "TOHOシネマズ 府中": "東京都",
+  "TOHOシネマズ 立川立飛": "東京都",
+  "TOHOシネマズ 錦糸町": "東京都",
+  // 神奈川県
+  "TOHOシネマズ 海老名": "神奈川県",
+  "TOHOシネマズ 小田原": "神奈川県",
+  "TOHOシネマズ 川崎": "神奈川県",
+  "TOHOシネマズ ララポート横浜": "神奈川県",
+  "TOHOシネマズ 上大岡": "神奈川県",
+  // 山梨県
+  "TOHOシネマズ 甲府": "山梨県",
+  // 長野県
+  "TOHOシネマズ 上田": "長野県",
+  // 富山県
+  "TOHOシネマズ ファボーレ富山": "富山県",
+  "TOHOシネマズ 高岡": "富山県",
+  // 静岡県
+  "TOHOシネマズ 浜松": "静岡県",
+  "TOHOシネマズ サンストリート浜北": "静岡県",
+  "TOHOシネマズ ララポート磐田": "静岡県",
+  // 愛知県
+  "TOHOシネマズ 赤池": "愛知県",
+  "TOHOシネマズ 津島": "愛知県",
+  "TOHOシネマズ 東浦": "愛知県",
+  "TOHOシネマズ 木曽川": "愛知県",
+  // 岐阜県
+  "TOHOシネマズ 岐阜": "岐阜県",
+  "TOHOシネマズ マーレア岐阜": "岐阜県",
+  // 京都府
+  "TOHOシネマズ 二条": "京都府",
+  // 大阪府
+  "TOHOシネマズ 梅田": "大阪府",
+  "TOHOシネマズ なんば": "大阪府",
+  "TOHOシネマズ 泉北": "大阪府",
+  "TOHOシネマズ くずはモール": "大阪府",
+  "TOHOシネマズ セブンパークアリオ柏": "大阪府",
+  "TOHOシネマズ ララポート門真": "大阪府",
+  // 兵庫県
+  "TOHOシネマズ 西宮OS": "兵庫県",
+  "TOHOシネマズ 伊丹": "兵庫県",
+  // 奈良県
+  "TOHOシネマズ 橿原": "奈良県",
+  // 岡山県
+  "TOHOシネマズ 岡山": "岡山県",
+  // 広島県
+  "TOHOシネマズ 緑井": "広島県",
+  // 愛媛県
+  "TOHOシネマズ 新居浜": "愛媛県",
+  // 高知県
+  "TOHOシネマズ 高知": "高知県",
+  // 福岡県
+  "TOHOシネマズ ララポート福岡": "福岡県",
+  "TOHOシネマズ 天神ソラリアプラザ": "福岡県",
+  "TOHOシネマズ 福津": "福岡県",
+  "TOHOシネマズ 野多目": "福岡県",
+  // 長崎県
+  "TOHOシネマズ 長崎": "長崎県",
+  // 熊本県
+  "TOHOシネマズ 熊本サクラマチ": "熊本県",
+  "TOHOシネマズ 光の森": "熊本県",
+  "TOHOシネマズ 浜線バイパス": "熊本県",
+  "TOHOシネマズ 宇城": "熊本県",
+  // 大分県
+  "TOHOシネマズ 大分": "大分県",
+  "TOHOシネマズ アミュプラザおおいた": "大分県",
+  // 鹿児島県
+  "TOHOシネマズ 与次郎": "鹿児島県",
+};
+
 type Movie = {
   id: string;
   title: string;
@@ -15,6 +119,7 @@ type Showtime = {
 
 type TheaterSchedule = {
   theaterName: string;
+  prefecture: string;
   showtimes: Showtime[];
 };
 
@@ -120,13 +225,8 @@ export async function fetchTohoTheaters(
       }
     }
 
-    schedules.push({ theaterName, showtimes });
-    console.log(`  [${theaterName}]`);
-    showtimes.forEach(({ startAt, endAt }) =>
-      console.log(
-        `    ${startAt.toLocaleString("ja-JP")} ~ ${endAt.toLocaleString("ja-JP")}`,
-      ),
-    );
+    const prefecture = THEATER_PREFECTURE_MAP[theaterName] ?? "";
+    schedules.push({ theaterName, prefecture, showtimes });
   }
 
   return schedules;
